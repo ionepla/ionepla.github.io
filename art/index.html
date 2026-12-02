@@ -30,15 +30,14 @@
       <h1>Art</h1>
     </div>
     <div class="prose">
-      <p>I started painting and sculpting with my grandmother, and have always enjoyed building and creating: colors, shapes, light, sound.</p>
-      <p>I enjoy art the way I enjoy wine: if it moves me, it's good to me, however well known it is.</p>
+      <p>My love for creating began at my grandmother's side, with clay on my hands and paint on my fingers. Since then, I have enjoyed bringing things into being: playing with color, form, light, and sound.</p>
+      <p>To me, art is much like wine: prestige means little. If it moves me, it is good to me.</p>
     </div>
 
     <section class="block">
       <div class="chips" id="chips" role="group" aria-label="Filter artworks"></div>
       <div class="gallery masonry" id="gallery"></div>
       <p class="end-link"><a href="#" data-mail data-subject="Art inquiry">Inquire</a></p>
-      <p class="end-link"><a href="/photography/">Photography</a></p>
     </section>
   </main>
 
@@ -141,6 +140,12 @@ function render() {
 }
 let lastCols = columnsCount();
 window.addEventListener('resize', () => { const n = columnsCount(); if (n !== lastCols) { lastCols = n; render(); } });
+function inquireLink(subject) {
+  const p = document.createElement('p'); p.className = 'lb-inquire';
+  const l = document.createElement('a'); l.href = '#'; l.textContent = 'Inquire';
+  l.setAttribute('data-mail', ''); l.setAttribute('data-quiet', ''); l.setAttribute('data-subject', subject);
+  p.appendChild(l); return p;
+}
 function openPiece(a) {
   lbBody.innerHTML = '';
   lbBody.appendChild(media(a, true));
@@ -149,6 +154,7 @@ function openPiece(a) {
   cap.querySelector('.t').textContent = a.title;
   cap.querySelector('.m').textContent = [a.medium, a.size, a.place, a.year].filter(Boolean).join(', ');
   lbBody.appendChild(cap);
+  lbBody.appendChild(inquireLink('Art inquiry: ' + a.title));
   lb.showModal();
 }
 document.getElementById('lbClose').addEventListener('click', () => lb.close());
