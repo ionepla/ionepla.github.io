@@ -109,6 +109,7 @@ body.has-wash { position: relative; overflow-x: hidden; }
 .has-wash header.top a:hover { color: var(--ink); }
 
 .wash-about { background-image: url("/img/about-wash.jpg"); }
+.wash-connections { background-image: url("/img/connections-wash.jpg"); }
 
 .end-link + .end-link { margin-top: .6rem; }
 
@@ -128,8 +129,8 @@ body.has-wash { position: relative; overflow-x: hidden; }
 .tile .pic img.contain { object-fit: contain; padding: 6% 4%; }
 .tile.big .pic { aspect-ratio: 250 / 176; }
 .tile.big .txt { display: block; margin-top: .8rem; }
-.tile.small { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 0 .9rem; align-items: start; }
-.tile.small .pic { aspect-ratio: 2 / 1; }
+.tile.small { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 0 .9rem; align-items: start; }
+.tile.small .pic { aspect-ratio: 17 / 10; }
 .tile .t { display: inline-block; font-size: 1.125rem; color: var(--accent); border-bottom: 1px solid var(--accent); margin-bottom: .35rem; }
 .tile:hover .t { color: var(--ink); border-color: var(--ink); }
 .tile .d { display: block; color: var(--muted); font-size: 1rem; line-height: 1.55; }
@@ -141,7 +142,7 @@ body.has-wash { position: relative; overflow-x: hidden; }
 @media (max-width: 1000px) {
   .tiles, .tile-stack { display: block; }
   .tile.big, .tile.small { display: grid; grid-template-columns: minmax(130px, 40%) minmax(0, 1fr); gap: 0 1rem; margin: 0 0 1.25rem; }
-  .tile.big .pic, .tile.small .pic { aspect-ratio: 3 / 2; }
+  .tile.big .pic, .tile.small .pic { aspect-ratio: 17 / 10; }
   .tile.big .txt { margin-top: 0; }
   .tile .t, .tile.small .t { font-size: 1.05rem; }
   .tile .d, .tile.small .d { font-size: .92rem; }
