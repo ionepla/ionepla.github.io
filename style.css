@@ -115,7 +115,6 @@ body.has-wash { position: relative; overflow-x: hidden; }
 /* keep photo proportions: the height attribute must not override the width */
 .piece img { height: auto; }
 
-@media (max-width: 1000px) { @media (max-width: 640px) { 
 /* Photography: three same-width columns, filled in date order (newest at the top) */
 .gallery.masonry { display: flex; gap: 1.5rem; align-items: flex-start; columns: auto; column-count: auto; }
 .gallery.masonry .col { flex: 1 1 0; min-width: 0; }
@@ -137,7 +136,7 @@ body.has-wash { position: relative; overflow-x: hidden; }
 .tile.small .t { font-size: 1rem; }
 .tile.small .d { font-size: .9rem; line-height: 1.45; }
 .t-pygirls .pic { background: linear-gradient(135deg, #F6F1FD, #E0D5F7); }
-  }
+@media (prefers-color-scheme: dark) { .t-pygirls .pic { background: linear-gradient(135deg, #2f2748, #1f1b33); } }
 /* tablets and phones: every tile becomes a row, picture on the left */
 @media (max-width: 1000px) {
   .tiles, .tile-stack { display: block; }
