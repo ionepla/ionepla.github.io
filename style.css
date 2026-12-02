@@ -147,3 +147,7 @@ body.has-wash { position: relative; overflow-x: hidden; }
   .tile .t, .tile.small .t { font-size: 1.05rem; }
   .tile .d, .tile.small .d { font-size: .92rem; }
 }
+
+dialog.lightbox .lb-inquire { margin: .5rem .25rem 0; font-family: var(--sans); font-size: .8rem; }
+dialog.lightbox .lb-inquire a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+dialog.lightbox .lb-inquire a:hover { color: var(--text); }

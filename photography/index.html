@@ -27,12 +27,13 @@
   <main>
     <div class="page-head">
       <h1>Photography</h1>
-      <p class="lede">Sights that caught my eye, and a reminder of how wonderful the world is</p>
+      <p class="lede">Every now and then, something catches my eye and reminds me what a privilege it is to witness this world. Here are some sights that filled me with wonder.</p>
     </div>
 
     <section class="block">
       <div class="chips" id="chips" role="group" aria-label="Filter photographs"></div>
       <div class="gallery masonry" id="gallery"></div>
+      <p class="end-link"><a href="#" data-mail data-subject="Photography inquiry">Inquire</a></p>
     </section>
   </main>
 
@@ -76,7 +77,6 @@ const PHOTOS = [
   { id: "img_4909", category: "Water and coast", place: "Iceland", year: "2021", d: "2021-08-09", alt: "A clear blue pool among mossy lava rocks" },
   { id: "img_3122", category: "Places and architecture", place: "Jordan", year: "2026", d: "2026-01-12", alt: "Ancient stone arch against a blue sky" },
   { id: "img_5341", category: "Places and architecture", place: "Japan", year: "2019", d: "2019-08-31", alt: "Pink sunset sky over a glass city skyline" },
-  { id: "img_0748", category: "Mountains and snow", place: "Japan", year: "2024", d: "2024-02-07", alt: "Snow-covered trees in a winter forest" },
   { id: "img_4948", category: "Water and coast", place: "Iceland", year: "2021", d: "2021-08-10", alt: "A green gorge with a small waterfall" },
   { id: "img_2171", category: "Places and architecture", place: "USA", year: "2019", d: "2019-02-08", alt: "Disused railway tracks leading under a wooden bridge" },
   { id: "img_3654", category: "Mountains and snow", place: "Switzerland", year: "2025", d: "2025-01-12", alt: "Two people in yellow on a snowy mountain summit" },
@@ -98,7 +98,23 @@ const PHOTOS = [
   { id: "1242b724", category: "Water and coast", place: "Spain", year: "2026", d: "2026-03-12", alt: "A small red and white boat on a black sand beach with a wave breaking behind" },
   { id: "19b156f3", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-01-24", alt: "A frozen snowy lake with the low winter sun and mountains in the distance" },
   { id: "39989183", category: "Places and architecture", place: "Finland", year: "2025", d: "2025-12-31", alt: "A museum doorway framing a hanging glass sculpture, with a wooden branch and a gold ring" },
-  { id: "65bbe98a", category: "Places and architecture", place: "Finland", year: "2025", d: "2025-12-31", alt: "A white skylight and ramps in a minimalist concrete atrium" }
+  { id: "65bbe98a", category: "Places and architecture", place: "Finland", year: "2025", d: "2025-12-31", alt: "A white skylight and ramps in a minimalist concrete atrium" },
+  { id: "d0c21440", category: "Places and architecture", place: "Portugal", year: "2022", d: "2022-07-11", alt: "A narrow stone canal between mossy walls, leading toward green hills" },
+  { id: "2c5d4f92", category: "Places and architecture", place: "Italy", year: "2023", d: "2023-09-23", alt: "A baroque fountain with white marble statues in a sunlit square" },
+  { id: "e3bf8d07", category: "Mountains and snow", place: "Andorra", year: "2014", alt: "A still mountain lake reflecting pines and pale boulders" },
+  { id: "ef488956", category: "Places and architecture", place: "Kenya", year: "2025", alt: "Tea bushes on rolling hills under a soft morning sky" },
+  { id: "dba76949", category: "Places and architecture", place: "Jordan", year: "2026", d: "2026-01-15", alt: "A camel caravan crossing a desert valley between sandstone cliffs" },
+  { id: "3c4f3708", category: "Places and architecture", place: "Jordan", year: "2026", alt: "A narrow sandstone canyon opening to a pale sky" },
+  { id: "571dec07", category: "Water and coast", place: "Sweden", year: "2025", d: "2025-07-08", alt: "A sauna on stilts over the sea at blue hour" },
+  { id: "6b5778ff", category: "Water and coast", place: "Japan", year: "2024", d: "2024-02-13", alt: "A rock stack and gulls over a snowy shore" },
+  { id: "5f854aa4", category: "Water and coast", place: "France", year: "2024", d: "2024-01-01", alt: "Mangrove trees framing a turquoise bay" },
+  { id: "3e34361d", category: "Places and architecture", place: "Spain", year: "2021", d: "2021-01-08", alt: "A wood-paneled living room with a Christmas tree and a window onto green trees" },
+  { id: "107e1360", category: "Water and coast", place: "Saint Vincent and the Grenadines", year: "2019", d: "2019-07-16", alt: "A white boat moored off a palm-fringed beach in turquoise water" },
+  { id: "fc445fc8", category: "Water and coast", place: "Spain", year: "2026", d: "2026-03-11", alt: "A natural rock arch over turquoise surf along a sandy coast" },
+  { id: "73aa78bb", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-02-28", alt: "A wide snowy alpine panorama under streaked blue sky" },
+  { id: "321ce77c", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-01-08", alt: "A snowy lakeside park with bare trees and distant sailboats" },
+  { id: "2211a02a", category: "Places and architecture", place: "Switzerland", year: "2023", d: "2023-06-18", alt: "An arched window framing red rooftops, a turquoise lake and snowy mountains" },
+  { id: "b70cb900", category: "Mountains and snow", place: "Japan", year: "2024", d: "2024-02-07", alt: "Snow-covered birch trees in low sun, with two skiers climbing" }
 ];
 
 // Newest first: by year, then by the exact date when one is given
@@ -171,6 +187,11 @@ function openPhoto(p) {
   lbBody.innerHTML = ''; lbBody.appendChild(img(p, true));
   const cap = caption(p, document.createElement('div'));
   if (cap) { cap.className = 'cap'; lbBody.appendChild(cap); }
+  const q = document.createElement('p'); q.className = 'lb-inquire';
+  const l = document.createElement('a'); l.href = '#'; l.textContent = 'Inquire';
+  l.setAttribute('data-mail', ''); l.setAttribute('data-quiet', '');
+  l.setAttribute('data-subject', 'Photo inquiry: ' + [p.place, p.year].filter(Boolean).join(', ') + ' (' + p.id + ')');
+  q.appendChild(l); lbBody.appendChild(q);
   lb.showModal();
 }
 document.getElementById('lbClose').addEventListener('click', () => lb.close());
@@ -191,5 +212,6 @@ window.addEventListener('resize', () => { const n = columnsCount(); if (n !== la
 Promise.all(PHOTOS.map(async p => Object.assign(p, await sizeOf('/img/photo/' + p.id + '.jpg')))).then(render);
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
+<script src="/contact.js"></script>
 </body>
 </html>
