@@ -14,9 +14,8 @@ Every change you save here goes live in about a minute.
   Fields: title, category, medium, size, place, year, src (image path), alt (short description of the image).
   The gallery sorts newest first by year and builds the filter buttons from the categories.
 - **Photography:** `photography/index.html`. Find `const PHOTOS = [` and edit `place`, `year` (the caption) and `category`. The page sorts itself newest first (by `year`; photos without a year go last). Photos live in `img/photo`; the page shows three same-width columns, filled in date order so the newest are at the top.
-- **Connections:** `connections/index.html`. Find `const ITEMS = [` and copy an existing line.
-  Fields: topic (creates the filter), name, url, note (one short line).
-  The page sorts itself: topics A-Z, then names A-Z. Add new lines anywhere in the list.
+- **Connections:** the list is in `connections.js` (the Connections page sorts it A-Z). Fields: topic (creates the filter), name, url, note (one short line). Add new entries anywhere in the list.
+- **Home page tiles:** `index.html`. Pictures are in `img/tiles` (`art.jpg`, `pygirls.png`, `connections.jpg`, `about.jpg`); the Photography tile uses `img/photo/img_5682.jpg`. The tiles change places on every visit; About always stays last. To change a picture, replace the file (same name).
 - **Look and feel (fonts, colors, spacing):** `style.css`
 - **About page background wash:** `img/about-wash.jpg` (a crop of the Snowline painting), same settings as the home wash.
 - **Home page background wash:** `img/home-wash.jpg` (a crop of the Wavescape II painting). Replace the file to change it. Its strength and fade are in `style.css`, under `.wash`.
