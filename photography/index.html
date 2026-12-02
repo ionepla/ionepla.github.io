@@ -11,7 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="has-wash">
+<div class="wash wash-photography" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top">
     <a class="home" href="/">Ione Pla</a>
@@ -96,7 +97,6 @@ const PHOTOS = [
   { id: "4b4b52ca", category: "Water and coast", place: "Iceland", year: "2021", alt: "A stream running between dark volcanic rocks and green moss" },
   { id: "img_0750", category: "Places and architecture", place: "Germany", year: "2024", d: "2024-05-04", alt: "A sunlit room with sheer white curtains moving in the breeze" },
   { id: "1242b724", category: "Water and coast", place: "Spain", year: "2026", d: "2026-03-12", alt: "A small red and white boat on a black sand beach with a wave breaking behind" },
-  { id: "19b156f3", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-01-24", alt: "A frozen snowy lake with the low winter sun and mountains in the distance" },
   { id: "39989183", category: "Places and architecture", place: "Finland", year: "2025", d: "2025-12-31", alt: "A museum doorway framing a hanging glass sculpture, with a wooden branch and a gold ring" },
   { id: "65bbe98a", category: "Places and architecture", place: "Finland", year: "2025", d: "2025-12-31", alt: "A white skylight and ramps in a minimalist concrete atrium" },
   { id: "d0c21440", category: "Places and architecture", place: "Portugal", year: "2022", d: "2022-07-11", alt: "A narrow stone canal between mossy walls, leading toward green hills" },
@@ -114,7 +114,8 @@ const PHOTOS = [
   { id: "73aa78bb", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-02-28", alt: "A wide snowy alpine panorama under streaked blue sky" },
   { id: "321ce77c", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-01-08", alt: "A snowy lakeside park with bare trees and distant sailboats" },
   { id: "2211a02a", category: "Places and architecture", place: "Switzerland", year: "2023", d: "2023-06-18", alt: "An arched window framing red rooftops, a turquoise lake and snowy mountains" },
-  { id: "b70cb900", category: "Mountains and snow", place: "Japan", year: "2024", d: "2024-02-07", alt: "Snow-covered birch trees in low sun, with two skiers climbing" }
+  { id: "b70cb900", category: "Mountains and snow", place: "Japan", year: "2024", d: "2024-02-07", alt: "Snow-covered birch trees in low sun, with two skiers climbing" },
+  { id: "aaf36d83", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-01-24", alt: "A frozen lake marina with empty piers, long shadows and a low winter sun" }
 ];
 
 // Newest first: by year, then by the exact date when one is given

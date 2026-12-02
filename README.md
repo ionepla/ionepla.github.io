@@ -18,6 +18,8 @@ Every change you save here goes live in about a minute.
 - **Home page tiles:** `index.html`. Pictures are in `img/tiles` (`art.jpg`, `pygirls.png`, `connections.jpg`, `about.jpg`); the Photography tile uses `img/photo/img_0927.jpg`. The tiles change places on every visit; About always stays last. To change a picture, replace the file (same name).
 - **Look and feel (fonts, colors, spacing):** `style.css`
 - **Connections page background wash:** `img/connections-wash.jpg` (a ridge and peak with a contrail), same settings as the other washes.
+- **Art page background wash:** `img/art-wash.jpg` (a frozen lake in snow), same settings as the other washes.
+- **Photography page background wash:** `img/photography-wash.jpg` (an autumn park and pond), same settings as the other washes.
 - **About page background wash:** `img/about-wash.jpg` (copper curves, a photo of a steel sculpture), same settings as the home wash.
 - **Home page background wash:** `img/home-wash.jpg` (a crop of the Wavescape II painting). Replace the file to change it. Its strength and fade are in `style.css`, under `.wash`.
 

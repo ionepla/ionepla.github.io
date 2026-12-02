@@ -110,6 +110,8 @@ body.has-wash { position: relative; overflow-x: hidden; }
 
 .wash-about { background-image: url("/img/about-wash.jpg"); }
 .wash-connections { background-image: url("/img/connections-wash.jpg"); }
+.wash-art { background-image: url("/img/art-wash.jpg"); }
+.wash-photography { background-image: url("/img/photography-wash.jpg"); }
 
 .end-link + .end-link { margin-top: .6rem; }
 
