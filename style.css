@@ -102,7 +102,7 @@ body.has-wash { position: relative; overflow-x: hidden; }
 .has-wash header.top { position: relative; isolation: isolate; z-index: 5; }
 .has-wash header.top::before { content: ""; position: absolute; top: 0; bottom: -14px; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(var(--paper-rgb), .72), rgba(var(--paper-rgb), 0)); }
 .has-wash .page-head { position: relative; isolation: isolate; }
-.has-wash .page-head::before { content: ""; position: absolute; inset: -2.5rem -8rem -2rem -6rem; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 38% 50%, rgba(var(--paper-rgb), .78) 0%, rgba(var(--paper-rgb), .78) 30%, rgba(var(--paper-rgb), 0) 72%); }
+.has-wash .page-head::before { content: ""; position: absolute; inset: -2.5rem -8rem -2rem -6rem; z-index: -1; pointer-events: none; background: radial-gradient(ellipse closest-side at 40% 50%, rgba(var(--paper-rgb), .78) 0%, rgba(var(--paper-rgb), .78) 40%, rgba(var(--paper-rgb), 0) 100%); }
 /* darker menu text on the home page */
 .has-wash header.top a { color: var(--text); }
 .has-wash header.top a.home { color: var(--ink); }
@@ -122,7 +122,7 @@ body.has-wash { position: relative; overflow-x: hidden; }
 
 /* Home tiles: two large pictures and three small ones, shuffled on every visit (About always last) */
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem 1.25rem; align-items: start; margin: 2.5rem 0 2rem; }
-.stack { display: flex; flex-direction: column; gap: 1rem; }
+.tile-stack { display: flex; flex-direction: column; gap: 1rem; }
 .tile { display: block; text-decoration: none; color: var(--text); }
 .tile .pic { display: block; overflow: hidden; background: var(--tile); }
 .tile .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -140,7 +140,7 @@ body.has-wash { position: relative; overflow-x: hidden; }
   }
 /* tablets and phones: every tile becomes a row, picture on the left */
 @media (max-width: 1000px) {
-  .tiles, .stack { display: block; }
+  .tiles, .tile-stack { display: block; }
   .tile.big, .tile.small { display: grid; grid-template-columns: minmax(130px, 40%) minmax(0, 1fr); gap: 0 1rem; margin: 0 0 1.25rem; }
   .tile.big .pic, .tile.small .pic { aspect-ratio: 3 / 2; }
   .tile.big .txt { margin-top: 0; }

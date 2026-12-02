@@ -33,7 +33,7 @@
     <div class="tiles" id="tiles">
       <a class="tile big t-art" href="/art/"><span class="pic"><img src="/img/tiles/art.jpg" alt="" style="object-position:50% 50%"></span><span class="txt"><span class="t">Art</span><span class="d">Portfolio of some of my creative moments</span></span></a>
       <a class="tile big t-photography" href="/photography/"><span class="pic"><img src="/img/photo/img_5682.jpg" alt="" style="object-position:50% 45%"></span><span class="txt"><span class="t">Photography</span><span class="d">Snapshots of what the world looks like to me</span></span></a>
-      <div class="stack">
+      <div class="tile-stack">
         <a class="tile small t-pygirls ext-tile" href="https://pygirls.io" target="_blank" rel="noopener" title="Opens pygirls.io in a new tab"><span class="pic"><img src="/img/tiles/pygirls.png" alt="" class="contain"></span><span class="txt"><span class="t">Education - PyGirls</span><span class="d">Non-profit that teaches girls how to code to widen their horizons</span></span></a>
         <a class="tile small t-connections" href="/connections/"><span class="pic"><img src="/img/tiles/connections.jpg" alt="" style="object-position:50% 60%"></span><span class="txt"><span class="t">Connections</span><span class="d">Curated collection of projects and resources I wholeheartedly recommend</span></span></a>
         <a class="tile small t-about" href="/about/"><span class="pic"><img src="/img/tiles/about.jpg" alt="" style="object-position:36% 38%"></span><span class="txt"><span class="t">About and contact</span><span class="d">Excited to collaborate on something meaningful? Let's talk</span></span></a>
@@ -72,7 +72,7 @@
   }
   var order = shuffle(['art', 'photography', 'pygirls', 'connections']).concat('about');
   box.innerHTML = tile(order[0], 'big') + tile(order[1], 'big') +
-    '<div class="stack">' + tile(order[2], 'small') + tile(order[3], 'small') + tile(order[4], 'small') + '</div>';
+    '<div class="tile-stack">' + tile(order[2], 'small') + tile(order[3], 'small') + tile(order[4], 'small') + '</div>';
 })();
 </script>
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
