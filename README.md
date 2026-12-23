@@ -38,3 +38,9 @@ Every change you save here goes live in about a minute.
 1. Put the picture in `img/photo` (photos) or `img/art` (artworks): JPEG, 1200-1300 px on the longest side.
 2. Open `photography/index.html` or `art/index.html`, find the list near the top, copy one line or entry, paste it, and change the file name, category, place, year and a short description.
 3. Commit. The page measures the picture, sorts everything newest first, and places it in the right column by itself. You never type sizes.
+
+## Sharing and link previews
+- **Share links:** `share.js` handles every `[data-share]` link (phone share sheet, or "Link copied" on desktop). It sits next to "Inquire" at the bottom of Art and Photography, and under every picture in the viewer. Connections has a "Share" at the bottom.
+- **Links to single pictures:** opening a picture adds `#id` to the address (the artwork's file name, or the photo id), and a link with that `#id` opens the picture directly.
+- **Link previews:** each of Art, Photography and Connections has Open Graph tags in its `<head>` and a 1200 x 630 card in `img/share/` (the page's backdrop with its title). The Art card uses `img/home-wash.jpg`. The checker lists the three cards as "unused pictures"; that is expected, since they are only referenced by the tags.
+- Link previews show the page's card, not the single picture, because the site is static.

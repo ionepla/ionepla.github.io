@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photography · Ione Pla</title>
 <meta name="description" content="Photographs by Ione Pla: sights that caught her eye, from mountains and water to places around the world.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ione Pla">
+<meta property="og:title" content="Photography · Ione Pla">
+<meta property="og:description" content="Photographs by Ione Pla: sights that caught her eye, from mountains and water to places around the world.">
+<meta property="og:url" content="https://ionepla.com/photography/">
+<meta property="og:image" content="https://ionepla.com/img/share/photography.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%233F5A4F'/><text x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif'>IP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +43,7 @@
     <section class="block">
       <div class="chips" id="chips" role="group" aria-label="Filter photographs"></div>
       <div class="gallery masonry" id="gallery"></div>
-      <p class="end-link"><a href="#" data-mail data-subject="Photography inquiry">Inquire</a></p>
+      <p class="end-link"><a href="#" data-mail data-subject="Photography inquiry">Inquire</a> &middot; <a href="#" data-share>Share</a></p>
     </section>
   </main>
 
@@ -115,7 +124,10 @@ const PHOTOS = [
   { id: "321ce77c", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-01-08", alt: "A snowy lakeside park with bare trees and distant sailboats" },
   { id: "2211a02a", category: "Places and architecture", place: "Switzerland", year: "2023", d: "2023-06-18", alt: "An arched window framing red rooftops, a turquoise lake and snowy mountains" },
   { id: "b70cb900", category: "Mountains and snow", place: "Japan", year: "2024", d: "2024-02-07", alt: "Snow-covered birch trees in low sun, with two skiers climbing" },
-  { id: "aaf36d83", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-01-24", alt: "A frozen lake marina with empty piers, long shadows and a low winter sun" }
+  { id: "aaf36d83", category: "Mountains and snow", place: "Switzerland", year: "2026", d: "2026-01-24", alt: "A frozen lake marina with empty piers, long shadows and a low winter sun" },
+  { id: "img_8926", category: "Places and architecture", place: "USA", year: "2026", d: "2026-12-03", alt: "A city street at dusk with lit towers and an orange glow between the buildings" },
+  { id: "img_8912", category: "Water and coast", place: "USA", year: "2026", d: "2026-12-02", alt: "Sunset over the Pacific from a cliff, with long lines of surf along the beach" },
+  { id: "img_8885", category: "Water and coast", place: "USA", year: "2026", d: "2026-12-01", alt: "A clean blue wave breaking along a quiet beach under a pale evening sky" }
 ];
 
 // Newest first: by year, then by the exact date when one is given
@@ -192,11 +204,18 @@ function openPhoto(p) {
   const l = document.createElement('a'); l.href = '#'; l.textContent = 'Inquire';
   l.setAttribute('data-mail', ''); l.setAttribute('data-quiet', '');
   l.setAttribute('data-subject', 'Photo inquiry: ' + [p.place, p.year].filter(Boolean).join(', ') + ' (' + p.id + ')');
-  q.appendChild(l); lbBody.appendChild(q);
+  q.appendChild(l);
+  q.appendChild(document.createTextNode(' \u00b7 '));
+  const sh = document.createElement('a'); sh.href = '#'; sh.textContent = 'Share';
+  sh.setAttribute('data-share', ''); sh.setAttribute('data-title', [p.place, p.year].filter(Boolean).join(', ') + ' \u00b7 Ione Pla');
+  sh.setAttribute('data-url', location.origin + location.pathname + '#' + p.id);
+  q.appendChild(sh); lbBody.appendChild(q);
+  history.replaceState(null, '', '#' + p.id);
   lb.showModal();
 }
 document.getElementById('lbClose').addEventListener('click', () => lb.close());
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('close', () => history.replaceState(null, '', location.pathname));
 ['All', ...CATEGORIES].forEach(c => {
   const b = document.createElement('button');
   b.className = 'chip'; b.type = 'button'; b.textContent = c;
@@ -210,9 +229,11 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 });
 let lastCols = columnsCount();
 window.addEventListener('resize', () => { const n = columnsCount(); if (n !== lastCols) { lastCols = n; render(); } });
-Promise.all(PHOTOS.map(async p => Object.assign(p, await sizeOf('/img/photo/' + p.id + '.jpg')))).then(render);
+function openFromHash() { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return; const hit = PHOTOS.find(x => x.id === h); if (hit) openPhoto(hit); }
+Promise.all(PHOTOS.map(async p => Object.assign(p, await sizeOf('/img/photo/' + p.id + '.jpg')))).then(() => { render(); openFromHash(); });
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 <script src="/contact.js"></script>
+<script src="/share.js"></script>
 </body>
 </html>
