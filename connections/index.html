@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connections · Ione Pla</title>
 <meta name="description" content="A curated collection of resources and projects Ione Pla is personally connected to and finds worth sharing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ione Pla">
+<meta property="og:title" content="Connections · Ione Pla">
+<meta property="og:description" content="A curated collection of resources and projects Ione Pla is personally connected to and finds worth sharing.">
+<meta property="og:url" content="https://ionepla.com/connections/">
+<meta property="og:image" content="https://ionepla.com/img/share/connections.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%233F5A4F'/><text x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif'>IP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +42,7 @@
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
     <div id="list"></div>
+    <p class="end-link"><a href="#" data-share>Share</a></p>
   </main>
   <footer>© <span id="yr">2026</span> Ione Pla</footer>
 </div>
@@ -74,5 +84,6 @@ function render() {
 render();
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
+<script src="/share.js"></script>
 </body>
 </html>

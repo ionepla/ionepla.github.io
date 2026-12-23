@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Art · Ione Pla</title>
 <meta name="description" content="A portfolio of some of Ione Pla's creative moments: paintings, prints and lamps.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ione Pla">
+<meta property="og:title" content="Art · Ione Pla">
+<meta property="og:description" content="A portfolio of some of Ione Pla's creative moments: paintings, prints and lamps.">
+<meta property="og:url" content="https://ionepla.com/art/">
+<meta property="og:image" content="https://ionepla.com/img/share/art.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%233F5A4F'/><text x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif'>IP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +47,7 @@
     <section class="block">
       <div class="chips" id="chips" role="group" aria-label="Filter artworks"></div>
       <div class="gallery masonry" id="gallery"></div>
-      <p class="end-link"><a href="#" data-mail data-subject="Art inquiry">Inquire</a></p>
+      <p class="end-link"><a href="#" data-mail data-subject="Art inquiry">Inquire</a> &middot; <a href="#" data-share>Share</a></p>
     </section>
   </main>
 
@@ -141,11 +150,17 @@ function render() {
 }
 let lastCols = columnsCount();
 window.addEventListener('resize', () => { const n = columnsCount(); if (n !== lastCols) { lastCols = n; render(); } });
-function inquireLink(subject) {
+function pieceId(a) { return a.src.split('/').pop().replace(/\.[a-z]+$/i, ''); }
+function inquireLink(subject, id, title) {
   const p = document.createElement('p'); p.className = 'lb-inquire';
   const l = document.createElement('a'); l.href = '#'; l.textContent = 'Inquire';
   l.setAttribute('data-mail', ''); l.setAttribute('data-quiet', ''); l.setAttribute('data-subject', subject);
-  p.appendChild(l); return p;
+  p.appendChild(l);
+  p.appendChild(document.createTextNode(' \u00b7 '));
+  const sh = document.createElement('a'); sh.href = '#'; sh.textContent = 'Share';
+  sh.setAttribute('data-share', ''); sh.setAttribute('data-title', title + ' \u00b7 Ione Pla');
+  sh.setAttribute('data-url', location.origin + location.pathname + '#' + id);
+  p.appendChild(sh); return p;
 }
 function openPiece(a) {
   lbBody.innerHTML = '';
@@ -155,11 +170,13 @@ function openPiece(a) {
   cap.querySelector('.t').textContent = a.title;
   cap.querySelector('.m').textContent = [a.medium, a.size, a.place, a.year].filter(Boolean).join(', ');
   lbBody.appendChild(cap);
-  lbBody.appendChild(inquireLink('Art inquiry: ' + a.title));
+  lbBody.appendChild(inquireLink('Art inquiry: ' + a.title, pieceId(a), a.title));
+  history.replaceState(null, '', '#' + pieceId(a));
   lb.showModal();
 }
 document.getElementById('lbClose').addEventListener('click', () => lb.close());
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('close', () => history.replaceState(null, '', location.pathname));
 ['All', ...CATEGORIES].forEach(c => {
   const b = document.createElement('button');
   b.className = 'chip'; b.type = 'button'; b.textContent = c;
@@ -171,9 +188,11 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
   });
   chips.appendChild(b);
 });
-Promise.all(ARTWORKS.map(async a => a.src ? Object.assign(a, await sizeOf(a.src)) : a)).then(render);
+function openFromHash() { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return; const hit = ARTWORKS.find(x => pieceId(x) === h); if (hit) openPiece(hit); }
+Promise.all(ARTWORKS.map(async a => a.src ? Object.assign(a, await sizeOf(a.src)) : a)).then(() => { render(); openFromHash(); });
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 <script src="/contact.js"></script>
+<script src="/share.js"></script>
 </body>
 </html>
